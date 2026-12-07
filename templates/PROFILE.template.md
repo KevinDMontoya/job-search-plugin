@@ -45,6 +45,10 @@ Never put passwords, CPR / ID / tax numbers, passport numbers or bank details he
 - Things to always mention:
 - Things never to say:
 
+## Standard form answers
+(Answers that forms ask again and again: notice period, salary expectation, how I heard about the job, earliest start, work permit, references "on request", and so on. Every new fact goes here the same day. Never ID, bank or password data.)
+-
+
 ## My rules
 (Rules I give over time. Newest at the bottom, with the date.)
 -

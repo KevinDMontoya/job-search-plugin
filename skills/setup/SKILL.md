@@ -80,6 +80,8 @@ Follow "Creating the sheet" in `reference/tracker.md`, with one queue tab per ch
 
 For Jobindex, find the region path and the category `subid`s that match PROFILE.md (see `reference/sites/jobindex.md`). Show the chosen categories by name in one line, and save both in `site_settings.jobindex` (`region_path`, `subids`).
 
+Then write the daily scan's fixed query list for each site the daily scan reads itself (not the sites whose file says the sweep does the daily scan): `SCAN_QUERIES_<site>.txt` in the job-search folder. One list-page search URL per line for the user's area and wanted jobs, WITHOUT the time-window parameter (the daily scan adds the window and sort order the site file gives). At most 20 lines, no two lines that would return the same ads; `#` lines are comments. For Jobindex use the region path and the chosen subids. Show the user the queries in one short list.
+
 Keep the sheet private: never change its sharing.
 
 ## Step 6. Write the config and the folder rules

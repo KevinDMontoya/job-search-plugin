@@ -42,7 +42,8 @@ If Claude in Chrome is not connected, ask the user to tap it in the headed agent
   Use `eval` only to read what is on the page or to click and fill what the visible page offers.
 - Only visit job sites, employer career portals and the pages an ad links to for applying. Never open the user's email, Google Drive, bank or other accounts in agent-browser. Gmail and Drive go through their connectors.
 - If agent-browser prints "Chrome … is behind the current stable release", send the user one 🚨 line: "Chrome is out of date: open Chrome → Help → About Google Chrome, let it update, and click Relaunch." Keep working.
-- Close your session when your queue is done or you are waiting for the user for a long time, so no logged-in browser stays open longer than needed.
+- Keep your session open through one batch of work (a queue run, an apply round); close it when the batch is done or you are waiting for the user for a long time, so no logged-in browser stays open longer than needed.
+- If the login drops in the middle of a batch (a sign-in page appears), stop cleanly: do not reload or retry in a loop. Finish logging, close the session, and ask for a sign-in as "Signing in" below says.
 
 ## One saved profile per site
 - Each site has its own Chrome profile folder: `<profiles_dir>\<site>-profile`, for example `linkedin-profile`, `jobindex-profile`, `adecco-profile`.
@@ -63,6 +64,6 @@ If Claude in Chrome is not connected, ask the user to tap it in the headed agent
 - Adding a site to the sign-in script: `open-login.ps1` has a list of sites and sign-in URLs. Add a line in the same pattern if your site is missing.
 
 ## Send lock (one send at a time across all sweeps)
-- Before any send (form submit, Easy Apply, email application), take the lock file `<profiles_dir>\browser.lock`. Create it with your session name and the time. If it exists and is younger than 10 minutes, wait and retry.
+- Before any send (form submit, Easy Apply, email application), take the lock file `<profiles_dir>\browser.lock` with an EXCLUSIVE create, so two sweeps can never both get it: in PowerShell `$fs=[IO.File]::Open("<profiles_dir>\browser.lock",'CreateNew','Write','None')`, then write your session name and the time into it and close it; in bash `set -o noclobber; echo "<session> <time>" > "<profiles_dir>/browser.lock"`. If the create fails because the file exists and it is younger than 10 minutes, wait and retry. Never check first and create after.
 - Do the duplicate check inside the lock (see the rules skill), send, write the ✅ row, then delete the lock file.
 - A lock older than 10 minutes is stale: delete it and take it.

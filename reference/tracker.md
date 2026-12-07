@@ -18,8 +18,10 @@ A Status | B Found | C Ad ID | D Company | E Title | F Location | G Deadline | H
 - Sort order, re-applied after adding ads and after each daily scan: 🆕 rows on top, by Deadline (soonest first, "not stated" last), then Fit (highest first).
 - When the user decides, set the queue row's Status and also write the Applications row.
 
-**Scan log** (one row per daily scan)
-A Run time | B Run by | C New ads added | D Per queue | E Most urgent | F Problems | G Delivered to sessions
+**Scan log** (one row per daily scan; written as "partial" when the scan starts, completed at the end)
+A Run time | B Run by | C New ads added | D Per queue | E Most urgent | F Problems | G Delivered to sessions | H Status ("partial" / "done") | I Per site: hits in window / listed / new / handed off / 429s (e.g. "Jobindex 57/57/9/9/0; Jobnet 12/12/2/0/0") | J Minutes
+
+Columns H–J were added in plugin 0.4.0. An older sheet: add the three headers after G; nothing else moves.
 
 **Responses** (every answer from an employer or recruiting system, newest on top, same insert rule as Applications)
 A Date received | B Company | C Role | D Site applied on | E Applied date | F Answer type | G Summary | H Next step | I Deadline | J Link or thread
@@ -74,6 +76,6 @@ From D1, the 10 nearest deadlines among new and shown ads (header in D1, formula
 ```
 From D14, upcoming interviews: `=IFERROR(ARRAY_CONSTRAIN(SORT(FILTER(Interviews!A2:F,Interviews!A2:A<>""),1,TRUE),10,6),"none")`
 From D27, latest answers: `=IFERROR(ARRAY_CONSTRAIN(FILTER(Responses!A2:H,Responses!A2:A<>""),8,8),"none")`
-From D38, last scan: `=IFERROR(INDEX('Scan log'!A2:F,COUNTA('Scan log'!A2:A),0),"no scan yet")`
+From D38, last scan: `=IFERROR(INDEX('Scan log'!A2:J,COUNTA('Scan log'!A2:A),0),"no scan yet")`
 
 Check the Dashboard once after writing: every cell should show a number, a list, or "none", not `#ERROR!`. Fix the formula if not.

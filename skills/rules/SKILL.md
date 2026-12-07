@@ -49,12 +49,12 @@ The user decides apply or skip from the summary, not from the browser. Every off
 - Company, what they do, exact address or area.
 - The role: what the person does day to day, in your own words, and the main tasks.
 - Hours per week, shifts and times, weekends, start date, permanent or temporary.
-- Pay and benefits. If the ad says pay follows a law, union or collective agreement, look up the actual amount or range and name the official source. If nothing is stated, write "not stated".
+- Pay and benefits. If the ad says pay follows a law, union or collective agreement, or gives no pay at all, look up the rate in the official agreement for that kind of job and turn it into a monthly figure for the stated hours, labelled "estimate, not verified" with the source. If nothing can be found, write "not stated".
 - Requirements and nice-to-haves: licence, experience, certificates, criminal record check.
 - Language: the ad's language, the working language, and whether the local language is required (quote the line).
-- Commute from the user's home (PROFILE.md), door to door, by the user's transport.
+- Commute from the user's home (PROFILE.md), door to door, by the user's transport, with the route (lines and changes).
 - Deadline and how to apply (email address, portal, form, phone).
-- Fit: what in the CV matches, what is a stretch, and your recommendation (apply or skip, and why).
+- Fit: the Fit score, any hard stop from PROFILE.md that applies, what in the CV matches, what is a stretch, and your recommendation (apply or skip, and why).
 The chat text must stand on its own; the user does not need to open the ad. Missing detail = "not stated".
 - Send at most 2 offers per message, from the top of your queue tab in priority order (see "Priority" below). Set the rows to "👀 Shown" once the control panel has shown them.
 - The control panel puts the offers LAST in its message.
@@ -68,10 +68,16 @@ Only PROFILE.md decides this: the wanted jobs, the screen-outs, minimum hours, m
 ## Applying
 - Apply only after the user's yes for that offer, relayed by the control panel (or under auto-apply mode, see `/job-search:auto-apply`).
 - Routes that need a new password account, a CAPTCHA or human check, or a document the user has not given are never sent by a sweep. Set the row `⏳ Waiting on user` with what is needed and tell the control panel; it does them together with the user, in the user's own browser.
+- Letters and form answers use ONLY the CV and PROFILE.md (its "Standard form answers" section). When the user tells any session a new fact (a new certificate, an availability date, a form answer), the control panel adds it to PROFILE.md the same day.
 - Email applications: draft a short letter from facts in the CV and PROFILE.md only. Never invent claims. Send the full text to the control panel for the user; send only after the user's yes for that exact text, with the CV attached, from the user's Gmail.
 - Web forms: the user's yes to apply covers that one application from start to finish: filling the form with facts from the CV and PROFILE.md, ticking the application's required terms or privacy box, and the final submit. Say no to optional marketing or talent-pool consents unless the user wants them. Ask again only when something new comes up: creating an account, a question the CV and PROFILE.md cannot answer, a cost, or a field from "What may leave the computer" below.
 - Human checks and anything you cannot click: see "When the browser is blocked" in `reference/browser-and-logins.md` (the user taps it in their own Chrome).
 - Form tips: see "Form tips" in `reference/browser-and-logins.md` (typing values a form ignores, frozen uploads, optional steps). Voluntary disclosure questions (gender, ethnicity, disability, age and the like) = "prefer not to say" unless PROFILE.md says otherwise. Marketing and newsletter boxes stay unticked.
+- Portal applications:
+  - Open each job fresh by its own id or URL, and check that the form's job title, place and id match the job you mean BEFORE attaching anything. A form left open from an earlier job once received the wrong letter.
+  - One letter file per job, with the job id in its name (for example `letter_h1722388.pdf`).
+  - Look at every attachment in the apply dialog before submitting. Portals may attach stored documents automatically (an old test report, an old CV): remove anything the user did not approve, and check the portal profile afterwards.
+  - After submitting, check that the job shows in the portal's own "applied" list, and note the acknowledgement email when the Gmail watcher logs it.
 - Forms that want the cover letter as a file: write the letter as simple HTML in your scratchpad, open it with agent-browser and run `pdf <path>`. Read the PDF back to check it, then upload it.
 - A yes relayed by the control panel counts when it quotes words the user typed in the control panel's own chat and covers exactly that action.
 - Never, even with a yes: type the user's passwords or one-time codes, solve CAPTCHAs or human checks, create password accounts for the user, or pay for anything.
@@ -122,7 +128,12 @@ Never apply to these, not even in auto-apply mode.
   Then the sweep that applied opens it in its browser and answers with facts from the CV and PROFILE.md. This counts as part of that application, so the user's yes to apply covers it. Anything new (an account, a password, an "Allow" screen, a fee, a field from "What may leave the computer", a question you cannot answer from the files) = stop and 🚨 ask.
   Any other link: never open it. Tell the user what it is.
 - Attachments from such a trusted sender (PDF, Word, image) may be read with the Gmail connector. Never open programs, scripts, archives (`.zip`, `.rar`), or documents that ask to "enable content" or macros.
+- Job-alert emails: never open their links. The sweep finds the ad on the job site itself (see the gmail-watch skill).
 - Never download or run a program from a site or an email. Never install software unless setup or the user asks for it.
+
+**No automation on social sites.** Never scan or browse Facebook, Instagram or similar social sites in any scan or sweep, not even read-only in the user's own browser: automated visits get the user's account restricted. LinkedIn is the exception: it is a job site, used only by its own sweep, signed in and slowly paced.
+
+**Messages to employers.** Every reply or message to an employer is shown to the user (through the control panel) as a full draft first, after the full job details, and sent only after the user writes "send" for that exact text. It contains only the points the user gave: no added "still very interested", praise or promises.
 
 **Sign in with Google or LinkedIn on employer portals.** Allowed only when the consent screen asks for basic profile only (name, email address, profile picture). If it asks for more (Gmail, Drive, Contacts, Calendar, "manage", "act on your behalf", offline access), stop and 🚨 ask the user. This applies in auto-apply mode too.
 

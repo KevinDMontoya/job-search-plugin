@@ -9,3 +9,5 @@ scan-terms.txt
 .claude/
 SEEN_ADS.txt
 PENDING_ALERTS.md
+PENDING_*_READS.md
+SCAN_QUERIES_*.txt

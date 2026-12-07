@@ -18,6 +18,7 @@ This folder is the plugin's source and its GitHub repo. The maintainer adds gene
    | `reference/browser-and-logins.md` | agent-browser and sign-in rules |
    | `reference/sites/<site>.md` | One file per job site; add a file for a new site or country |
    | `templates/` | Files setup copies to the user's computer |
+   | `scripts/scan-fetch.mjs` | The daily scan's only fetcher: pacing, backoff, full pages, request log |
 
 3. **Bump the version** in `.claude-plugin/plugin.json` (0.1.0 → 0.1.1 for fixes, 0.2.0 for new features). Users only get an update when the version changes.
 4. **Validate:** `claude plugin validate .` must pass.
@@ -30,3 +31,4 @@ This folder is the plugin's source and its GitHub repo. The maintainer adds gene
 - **Renaming a skill:** setup created scheduled tasks whose prompts name `job-search:daily-scan`, `job-search:gmail-watch` and `job-search:run-cleanup`. Keep those names stable.
 - **New sites or countries:** add `reference/sites/<site>.md`, a line in `templates/open-login.ps1`, a Found-on dot in `reference/tracker.md`, and the site to setup's list.
 - **agent-browser version:** setup pins `agent-browser@0.42.0`. Test a newer version on your own machine (smoke test, a sign-in, an application form) before raising the pin in `skills/setup/SKILL.md`.
+- **scripts/scan-fetch.mjs:** before changing it, rerun both tests: a live fetch of two Jobindex list URLs (check the gap in `requests.log` and that full pages are saved), and a local test server that answers 429 a few times and then 200 (check the pause-everything backoff and exit code 2 when throttling never stops). No dependencies: it must run with plain Node.

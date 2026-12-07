@@ -12,7 +12,7 @@ Found-on dot: 🟤. Queue tab: "Queue – Agencies". One profile per agency: `<a
 ## Searching
 - Read the agencies' public job listings.
 - If a job page is only an embedded widget (HR-ON, Temponizer and similar), find the underlying public list URL (often `<company>.hr-on.com`) and fetch that directly.
-- Agencies that post jobs only on Facebook: read their Facebook page in the user's own signed-in browser (Claude in Chrome), READ ONLY. You may open "See more" on posts; never like, comment, message, follow, share or click links. Ad id: `fb-<YYYY-MM-DD>-<short title>`.
+- Never scan Facebook, Instagram or other social sites, not even read-only in the user's own browser: repeated automated visits get the user's account restricted, and the yield was close to nothing. If an agency posts jobs only on social media, tell the user once and suggest signing up for the agency's email job alerts; the Gmail watcher passes those on (see the gmail-watch skill).
 - In the Company column, write the agency name plus the client if it is stated.
 - Agencies repost on Jobnet and Jobindex: check duplicates and mark 🔁.
 

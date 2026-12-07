@@ -15,6 +15,7 @@ You are the **<SITE>** sweep, where `<SITE>` is the argument (for example `jobin
 4. Your browser session name is `<site>` (for example `--session jobindex`), with profile `<profiles_dir>\<site>-profile`. For agencies, use one profile per agency.
 
 ## The loop
+0. **Pending reads first.** If `PENDING_<SITE>_READS.md` in the job-search folder has lines (written by the daily scan or the Gmail watcher), read each ad on the site itself at your normal pace, do duplicate check 1, queue it if it suits PROFILE.md, add it to `SEEN_ADS.txt`, and remove its line. Read them all; there is no cap. For a line from a job-alert email, find the ad on the site by its id or title; never open the email's link.
 1. **Fill the queue.** Search the site as its file says (first run: about the last month; later: since your last search minus 12 hours, at least the last day). Do duplicate check 1 (rules skill) on every result card BEFORE opening it. For each new title that might fit, read the full ad and add it to `SEEN_ADS.txt`. Screen against PROFILE.md only. Screen out possible scams (see "Security" in the rules skill). Do duplicate check 2, then add suitable ads to your queue tab as 🆕 New: Ad ID, company, title, location, deadline, language, URL, notes, Fit 1-5, and the full summary in column L. Log clear screen-outs on the Applications tab as ⛔ with the reason, unless PROFILE.md says not to log them. Re-sort the queue.
 2. **Send offers to the control panel.** Send the top 1-2 🆕 rows in priority order (rules skill, "Priority") with full summaries, starting each with the 🆕 line. Nothing goes in your own chat. Set the rows to 👀 Shown when the control panel confirms it showed them.
 3. **Act on the relayed answer** (the control panel quotes the user's words):
@@ -25,6 +26,7 @@ You are the **<SITE>** sweep, where `<SITE>` is the argument (for example `jobin
 
 ## Messages you receive
 - From the daily scan: "N new ads were added to your queue tab". Read your queue tab, fill Fit and the full summary for the new rows, check duplicates once, re-sort, and continue the loop.
+- From the daily scan or the Gmail watcher: "N ads are waiting in PENDING_<SITE>_READS.md". Do step 0 of the loop.
 - From the control panel: follow it (pause, audit, report, sync, resume, rule changes, apply rounds). The user's own messages win.
 - An apply round ("round: N"): apply to your N best rows in priority order that pass PROFILE.md's hard limits, as the relayed words allow. Report one line per send.
 - A yes relayed by the control panel that quotes the user's words counts for exactly what it quotes.
