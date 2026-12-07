@@ -12,10 +12,11 @@ A Status | B # | C Date | D Company | E Role | F Location / address | G Commute 
 - Re-read the rows you wrote.
 
 **Queue – <Site>** (one tab per active site, e.g. "Queue – Jobindex"; the dash is an en dash `–`)
-A Status | B Found | C Ad ID | D Company | E Title | F Location | G Deadline | H Language | I URL | J Notes | K Fit (1-5) | L Full summary
+A Status | B Found | C Ad ID | D Company | E Title | F Location | G Deadline | H Language | I URL | J Notes | K Fit (1-10, a number) | L Full summary
 
 - New ads are appended (`append_values` is fine on queue tabs) with Status "🆕 New".
-- Sort order, re-applied after adding ads and after each daily scan: 🆕 rows on top, by Deadline (soonest first, "not stated" last), then Fit (highest first).
+- Sort order, re-applied after adding ads and after each daily scan: 🆕 rows on top, then the user's language priority from PROFILE.md (for example ads in English before others), then Deadline (soonest first, "not stated" last), then Fit (highest first). Sorting never changes the Fit score.
+- Sheets made before plugin 0.4.0 used Fit 1-5: re-score those rows once with the 1-10 method (rules skill, "Fit score").
 - When the user decides, set the queue row's Status and also write the Applications row.
 
 **Scan log** (one row per daily scan; written as "partial" when the scan starts, completed at the end)

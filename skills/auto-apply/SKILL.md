@@ -22,8 +22,8 @@ The sweep picks offers from its queue and applies without asking each time. Only
 ## How the sweep picks
 - Go down the queue (🆕 and 👀 rows).
 - Skip a row (set ⏭️ with Notes "auto: <reason>") if it hits any "Always skip" item, any screen-out, or any hard limit in PROFILE.md. Possible scams (see "Security" in the rules skill) are ⛔ and are never applied to.
-- Score the rest from "Prefer", then sort by score. Deadline breaks ties, except that a deadline within 3 days goes to the top.
-- Put the score in Notes ("prio N").
+- Sort the rest by Fit score (rules skill, "Fit score"), adding the "Prefer" items as tie-breakers. A deadline within 3 days goes to the top.
+- Note why in Notes ("auto: Fit N, <reason>").
 - The user sets each round in the control panel: N sends per sweep, and how many sweeps run at the same time. The control panel starts that many sweeps with "round: N". Apply top-down, up to N. Start the next round only when the control panel says so.
 
 ## How the sweep applies

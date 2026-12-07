@@ -53,6 +53,10 @@ Never put passwords, CPR / ID / tax numbers, passport numbers or bank details he
 (Rules I give over time. Newest at the bottom, with the date.)
 -
 
+## Fit scoring (my points; every ad starts at 4, the score stays between 1 and 10)
+(One factor per line with its points, for example "English ad: +2". Hard stops go under "Jobs to skip" and "Hard limits". Calibrated on 10-20 real ads I rated; the control panel adjusts these when my ratings disagree with the scores.)
+-
+
 ## Auto-apply scoring (only used if I turn auto-apply on)
 - Always skip:
 - Prefer:

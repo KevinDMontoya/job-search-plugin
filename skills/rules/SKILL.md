@@ -54,13 +54,24 @@ The user decides apply or skip from the summary, not from the browser. Every off
 - Language: the ad's language, the working language, and whether the local language is required (quote the line).
 - Commute from the user's home (PROFILE.md), door to door, by the user's transport, with the route (lines and changes).
 - Deadline and how to apply (email address, portal, form, phone).
-- Fit: the Fit score, any hard stop from PROFILE.md that applies, what in the CV matches, what is a stretch, and your recommendation (apply or skip, and why).
+- Fit: the Fit score (1-10) with the main points that made it, any hard stop from PROFILE.md that applies, what in the CV matches, what is a stretch, and your recommendation (apply or skip, and why).
 The chat text must stand on its own; the user does not need to open the ad. Missing detail = "not stated".
 - Send at most 2 offers per message, from the top of your queue tab in priority order (see "Priority" below). Set the rows to "👀 Shown" once the control panel has shown them.
 - The control panel puts the offers LAST in its message.
 
 ## Priority
 Offers and apply rounds go in this order: the top ads by Fit first, then ads whose deadline is today, then "ASAP" ads, then the rest by deadline.
+
+## Fit score (1-10)
+Every queued ad gets a Fit score from 1 to 10, worked out the same way every time:
+1. Start at 4.
+2. Add or subtract the points for each factor in "Fit scoring" in PROFILE.md. Those factors and weights are the user's own, never yours or another user's. Typical factors: the ad's language fits the user, commute (short +, long -), work type the user likes (+) or dislikes (-), permanent full time, a large and stable employer (+) or a tiny or unverifiable one (-), pay compared with the official agreement floor (hourly turned into monthly; counts at half weight), temporary or very short contract (-), start more than 6 weeks away (-), very early or night shifts (-).
+3. Keep the result between 1 and 10. If the pay is unknown, the score can be at most 8.5: 9 and 10 need a known pay.
+4. Write the score as a NUMBER in the sheet (a JSON number such as 6.5, never the text "6,5"): some sheet locales turn text like that into a date.
+
+**Hard stops** are facts, not points: the ad is set to `⛔ Screened out` with the reason, never deleted, and the user can overrule it. The user's own hard stops are in PROFILE.md; the usual ones are a required licence or certificate the user lacks, an own car required, a required language the user lacks, degree or specialist roles, fewer hours than the user's minimum, a commute over the user's limit, and a possible scam.
+
+The score is never changed to move an ad up or down a list.
 
 ## What suits the user
 Only PROFILE.md decides this: the wanted jobs, the screen-outs, minimum hours, maximum commute, language rules and anything else the user listed. Never use your own taste or another user's rules. If an ad is in a language the user does not speak but does not require that language, it is still a candidate; say so when showing it.

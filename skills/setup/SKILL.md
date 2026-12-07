@@ -29,6 +29,7 @@ Work through the steps in order. Keep a short checklist in the chat (âœ… done, â
    - each language and its level, and whether ads that require the local language should be skipped
    - driving licence and certificates
    - letter tone
+   - what makes a job better or worse for them (language, commute, kind of work, contract, employer size, pay, shifts, start date). Write these as "Fit scoring" points in PROFILE.md: every ad starts at 4 and the score stays between 1 and 10 (rules skill, "Fit score"). Tell the user these are a starting point that the control panel calibrates on their own ratings.
 3. CV: ask them to drag their CV (PDF) into the chat, or to drop it into the job-search folder. Open the folder for them with `mcp__ccd_host__reveal_path` if that tool exists. Save it in the folder as `CV.pdf` (keep the original name if they prefer). Read it, then fill "Experience and education" from the CV and check it with the user.
 4. Write `PROFILE.md` in the job-search folder. Show a short summary and ask "Anything to change?" Fix, then move on.
    Never write CPR, personal ID or tax numbers, passport numbers, bank details or passwords into PROFILE.md. If the user offers them, say they are not needed: forms that require them are left for the user to fill in.

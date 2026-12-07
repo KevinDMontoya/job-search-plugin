@@ -53,6 +53,15 @@
 ## My rules
 - 2026-01-10: Hotel jobs only in central Copenhagen.
 
+## Fit scoring
+- Ad in English, or "Danish or English": +2
+- Commute under 30 min: +2; 30-50 min: +1
+- Café, bakery or bookshop work: +2
+- Permanent, 30+ hours: +1
+- Pay at or above the agreement rate: +1 (half weight already applied)
+- Temporary under 3 months: -2
+- Starts after 6 am only: no points; shifts before 6 am: -1
+
 ## Auto-apply scoring
 - Always skip: chains with more than 50 shops, zero-hour contracts
 - Prefer: permanent contracts, under 30 minutes away

@@ -29,7 +29,7 @@ Fetch pages ONLY with the plugin's script `scripts/scan-fetch.mjs` (two folders 
    - Deadline: YYYY-MM-DD, "ASAP" or "not stated"
    - Language: for example "EN", or "DA, English OK"
    - URL, and Notes: hours, how to apply, fit in a few words
-   - Fit 1-5
+   - Fit 1-10, as a number (rules skill, "Fit score")
    The same job on several sites goes in once, under the first site, with "🔁 also on <site>" in Notes.
 8. If a site cannot be read (blocked, error, empty, login wall), do not loop on it. Mark it "partial" or "failed" with a short reason and carry on.
 9. Complete your Scan log row (columns in `reference/tracker.md`): per site the hits in the window, cards listed, new, handed off to the sweep, 429s (count them in each `requests.log`) and minutes. Status "done" only if every site's list was finished; otherwise it stays "partial".
