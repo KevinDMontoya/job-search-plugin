@@ -24,6 +24,7 @@
   },
   "chrome_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "profiles_dir": "C:\\Users\\<you>\\.agent-browser",
+  "fit": { "personal_review_at": 8, "skip_below": 4.5 },
   "auto_apply": false,
   "push_notifications": true
 }

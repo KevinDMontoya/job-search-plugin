@@ -5,11 +5,14 @@ Every job-search session reads this file. It is the only place where my personal
 Never put passwords, CPR / ID / tax numbers, passport numbers or bank details here. Forms that need them are left for me to fill in.
 
 ## About me (used in letters and forms)
-- Name:
+- Name to sign letters and emails with (the same everywhere, for example "Alex B. Example"):
+- Full legal name (only for forms that require it):
 - Email (the Gmail connected to Claude):
-- Phone (with country code):
+- Phone (with country code; the ONE number used everywhere):
 - Address (as forms should show it):
-- Nationality / work permit:
+- Home station or stop (commutes are measured from here):
+- Citizenship:
+- Work permit (for example "EU citizen, no permit needed"):
 - Available from:
 - Current situation for forms (employed, unemployed, student):
 - Driving licence (category, manual or automatic):
@@ -35,12 +38,14 @@ Never put passwords, CPR / ID / tax numbers, passport numbers or bank details he
 - Home for commute (address or station):
 - Transport (train, bus, car, bike):
 - Maximum commute, door to door, one way:
+- Lowest acceptable pay (per hour or per month, before tax):
 - Local language: skip ads that require it? (yes / no / only when "fluent" is required)
 
 ## Preferences (rank higher, not rules)
 -
 
 ## Cover letters
+- Mention where I live or my commute in letters: no (address fields in forms always get my real address; if an employer asks where I live, the answer is honest)
 - Tone and length:
 - Things to always mention:
 - Things never to say:

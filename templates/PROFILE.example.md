@@ -1,11 +1,14 @@
 # EXAMPLE profile (made up; shows the format only, never use these values)
 
 ## About me
-- Name: Alex Example
-- Email: alex.example@gmail.com
+- Name to sign letters and emails with: Alex Example
+- Full legal name: Alex Bea Example
+- Email: alex@example.com
 - Phone: +45 00 00 00 00
 - Address: Examplevej 1, 2300 København S, Denmark
-- Nationality / work permit: EU citizen, no permit needed
+- Home station or stop: Amagerbro Station
+- Citizenship: Portugal (EU)
+- Work permit: EU citizen, no permit needed
 - Available from: 1 March
 - Current situation for forms: employed, notice period one month
 - Driving licence: none
@@ -39,6 +42,7 @@
 - Home for commute: Amagerbro Station
 - Transport: metro, bus, bike
 - Maximum commute: 50 minutes
+- Lowest acceptable pay: 150 kr per hour before tax
 - Local language: skip only when Danish is written as required
 
 ## Preferences
@@ -46,6 +50,7 @@
 - Anything with books, coffee or tourism
 
 ## Cover letters
+- Mention where I live or my commute in letters: no
 - Tone and length: warm, plain English, about 200 words
 - Always mention: available from 1 March, learning Danish
 - Never say: that I am "passionate"

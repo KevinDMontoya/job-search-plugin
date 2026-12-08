@@ -17,12 +17,13 @@ You are the **<SITE>** sweep, where `<SITE>` is the argument (for example `jobin
 ## The loop
 0. **Pending reads first.** If `PENDING_<SITE>_READS.md` in the job-search folder has lines (written by the daily scan or the Gmail watcher), read each ad on the site itself at your normal pace, do duplicate check 1, queue it if it suits PROFILE.md, add it to `SEEN_ADS.txt`, and remove its line. Read them all; there is no cap. For a line from a job-alert email, find the ad on the site by its id or title; never open the email's link.
 1. **Fill the queue.** Search the site as its file says (first run: about the last month; later: since your last search minus 12 hours, at least the last day). Do duplicate check 1 (rules skill) on every result card BEFORE opening it. For each new title that might fit, read the full ad and add it to `SEEN_ADS.txt`. Screen against PROFILE.md only. Screen out possible scams (see "Security" in the rules skill). Do duplicate check 2, then add suitable ads to your queue tab as 🆕 New: Ad ID, company, title, location, deadline, language, URL, notes, Fit 1-10 as a number (rules skill, "Fit score"), and the full summary in column L. Log clear screen-outs on the Applications tab as ⛔ with the reason, unless PROFILE.md says not to log them. Re-sort the queue.
-2. **Send offers to the control panel.** Send the top 1-2 🆕 rows in priority order (rules skill, "Priority") with full summaries, starting each with the 🆕 line. Nothing goes in your own chat. Set the rows to 👀 Shown when the control panel confirms it showed them.
-3. **Act on the relayed answer** (the control panel quotes the user's words):
+2. **High-fit ads: research at once.** For every row with Fit at or above `fit.personal_review_at`, do the research, the "RESEARCH: …" note and the personalised draft letter right away, unasked (rules skill, "Fit thresholds"), and send them with the summary. Rows below `fit.skip_below` get ⏭️ with the reason.
+3. **Send offers to the control panel.** Send the top 1-2 🆕 rows in priority order (rules skill, "Priority") with full summaries, starting each with the 🆕 line. Nothing goes in your own chat. Set the rows to 👀 Shown when the control panel confirms it showed them.
+4. **Act on the relayed answer** (the control panel quotes the user's words):
    - Skip: ⏭️ with the user's reason, on the queue row and the Applications tab.
    - Apply: follow "Applying" in the rules skill. Take the send lock, do duplicate check 3, then send. Log ✅ with the next #. Release the lock. Report one line to the control panel.
    - Needs the user (a new password account, a human check, a missing document, a consent, a question): ⏳, and send the control panel one 🚨 line saying exactly what is needed.
-4. Repeat. When your queue has no 🆕 rows, search again for newer ads. When there is nothing new, tell the control panel nothing; just wait.
+5. Repeat. When your queue has no 🆕 rows, search again for newer ads. When there is nothing new, tell the control panel nothing; just wait.
 
 ## Messages you receive
 - From the daily scan: "N new ads were added to your queue tab". Read your queue tab, fill Fit and the full summary for the new rows, check duplicates once, re-sort, and continue the loop.

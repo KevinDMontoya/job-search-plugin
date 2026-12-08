@@ -22,7 +22,13 @@ Work through the steps in order. Keep a short checklist in the chat (âœ… done, â
 2. Interview the user to fill `templates/PROFILE.template.md`. Ask a few questions per message, grouped by its sections, in plain words. Start from blank; there are no defaults.
    - Give examples only when the user is stuck.
    - `templates/PROFILE.example.md` shows the format only. Never offer its values as answers.
+   Every user starts from a FRESH profile: never reuse anything from another user, this plugin's examples or the person who installed it.
    Ask especially for:
+   - the name to sign letters with, the full legal name (only for forms that need it), and the ONE phone number to use everywhere
+   - home station or stop (commutes are measured from there), citizenship and work permit
+   - the lowest pay they accept
+   - standard form answers (notice period, earliest start, salary expectation, how they heard about jobs)
+   - whether letters may mention where they live (default no)
    - jobs they want and jobs to skip
    - minimum hours
    - home station or address and transport, and the maximum commute
@@ -41,6 +47,7 @@ Ask in one message:
 - How often to check Gmail for employer answers. Default every 30 minutes; any number of minutes from 15 up.
 - What time of day to scan for new ads. Default 12:00.
 - Whether they want phone notifications for interview invitations. Default yes.
+- Fit thresholds: ads at or above which score they want to see one by one with company research and a personalised letter (default 8), and below which score ads are skipped (default 4.5). Save as `fit.personal_review_at` and `fit.skip_below`.
 - Quiet hours: when no phone alerts should come (they are held and sent in the morning). Default 22:00 to 07:00. Save as `schedule.quiet_hours`.
 Explain in one line: the crew runs on this computer, so the computer must be on with the Claude app open for scans and Gmail checks. Missed runs happen when the app opens again.
 

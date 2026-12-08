@@ -32,6 +32,10 @@ Fetch pages ONLY with the plugin's script `scripts/scan-fetch.mjs` (two folders 
    - Fit 1-10, as a number (rules skill, "Fit score")
    The same job on several sites goes in once, under the first site, with "🔁 also on <site>" in Notes.
 8. If a site cannot be read (blocked, error, empty, login wall), do not loop on it. Mark it "partial" or "failed" with a short reason and carry on.
+   - A partial or throttled list is an ALARM, never a quiet note: tell the control panel at once ("🚨 partial scan: <site> · listed n of hits · <reason>") and send a phone alert (rules skill, "Quiet hours").
+   - An unfinished list never counts as seen: do not add its unread cards to `SEEN_ADS.txt`, so the next scan reads them.
+   - Stale scan: if a site has had no complete scan for more than 36 hours (Scan log), alert once per site per day.
+   - One owner per list: each site's list is read either here or by its sweep (the site file says which), never both.
 9. Complete your Scan log row (columns in `reference/tracker.md`): per site the hits in the window, cards listed, new, handed off to the sweep, 429s (count them in each `requests.log`) and minutes. Status "done" only if every site's list was finished; otherwise it stays "partial".
 10. Message the sweeps (`sessions.<site>` in the config), as "Messaging other sessions" in the rules skill says:
    - each site with new queue rows: "N new ads were added to your queue tab '<Queue – Site>'. Read the 🆕 rows, fill Fit and the full summary, check duplicates once, re-sort, and continue your loop. Most urgent: <deadline, company, title>."
