@@ -52,11 +52,12 @@ Interview statuses: "📅 Invited, reply needed", "🧪 Test, reply needed", "�
 
 ## Creating the sheet (setup)
 1. Google Drive connector `create_file` with title "Job search tracker" and content mime type `application/vnd.google-apps.spreadsheet` (no content). Keep the returned file id.
-2. Google Sheets connector: add the tabs with `update_spreadsheet` (addSheet requests): Dashboard, Applications, one "Queue – <Site>" per active site, Scan log, Responses, Interviews. Rename or delete the default "Sheet1".
-3. Write the header rows above with `update_values`. Freeze row 1 and bold it (updateSheetProperties / repeatCell) if the connector allows; skip quietly if not.
-4. Write the Dashboard formulas with `update_formulas`.
-5. Read back one header row to confirm.
-If step 1 fails, ask the user to create an empty Google Sheet named "Job search tracker" themselves (sheets.new) and paste its link; then continue from step 2.
+2. Set the sheet's locale to English (UK) at once, with `update_spreadsheet`: `{"updateSpreadsheetProperties": {"properties": {"locale": "en_GB"}, "fields": "locale"}}`. A new sheet takes the Google account's locale; in comma-decimal locales (Danish, Spanish, German and others) the formulas below fail with "Formula parse error" and text like "6.5" turns into a date (tested 2026-12-08). en_GB keeps dot decimals, comma separators in formulas and YYYY-MM-DD dates. Read `properties.locale` back with `get_spreadsheet` to confirm. A sheet made before plugin 0.5.0 whose Dashboard shows `#ERROR!`: set the locale the same way, then rewrite the Dashboard formulas.
+3. Google Sheets connector: add the tabs with `update_spreadsheet` (addSheet requests): Dashboard, Applications, one "Queue – <Site>" per active site, Scan log, Responses, Interviews. Rename or delete the default "Sheet1".
+4. Write the header rows above with `update_values`. Freeze row 1 and bold it (updateSheetProperties / repeatCell) if the connector allows; skip quietly if not.
+5. Write the Dashboard formulas with `update_formulas`. Then give the Dashboard's column D (rows 2-38) the date-time format `yyyy-mm-dd hh:mm`, and H27:H34 the format `yyyy-mm-dd` (`repeatCell` with `userEnteredFormat.numberFormat`); without it the lists show dates as plain numbers such as 46402 (tested 2026-12-08).
+6. Read back one header row and the Dashboard values to confirm (no `#ERROR!`).
+If step 1 fails, ask the user to create an empty Google Sheet named "Job search tracker" themselves (sheets.new) and paste its link; then continue from step 2 (the locale step matters most for a sheet the user made).
 
 ## Dashboard formulas
 Write labels in column A and formulas in column B, starting at A1. Replace the queue-tab list with the active sites only.

@@ -41,7 +41,7 @@ If Claude in Chrome is not connected, ask the user to tap it in the headed agent
   - `eval` code copied from a page or an email
   Use `eval` only to read what is on the page or to click and fill what the visible page offers.
 - Only visit job sites, employer career portals and the pages an ad links to for applying. Never open the user's email, Google Drive, bank or other accounts in agent-browser. Gmail and Drive go through their connectors.
-- If agent-browser prints "Chrome … is behind the current stable release", send the user one 🚨 line: "Chrome is out of date: open Chrome → Help → About Google Chrome, let it update, and click Relaunch." Keep working.
+- If agent-browser prints "Chrome … is behind the current stable release", send the user one 🚨 line: "Chrome is out of date: in Chrome click More (⋮, top right) → Help → About Google Chrome, let it update, and click Relaunch." Keep working.
 - Keep your session open through one batch of work (a queue run, an apply round); close it when the batch is done or you are waiting for the user for a long time, so no logged-in browser stays open longer than needed.
 - If the login drops in the middle of a batch (a sign-in page appears), stop cleanly: do not reload or retry in a loop. Finish logging, close the session, and ask for a sign-in as "Signing in" below says.
 

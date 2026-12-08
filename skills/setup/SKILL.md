@@ -59,7 +59,7 @@ Explain in one line: the crew runs on this computer, so the computer must be on 
    - Google Drive `b89f7865-a755-4f86-8062-c3bd651740ce`
    - Google Calendar `2a838eaa-f7b4-4bc2-bd47-c326f3c813c5`
    Say: "🚨 Click Connect on each one, choose your Google account, and click Allow. Tell me when done." Use the same Google account as the Gmail in PROFILE.md.
-   If the buttons do not show, tell them: Settings → Connectors, then connect each of the four.
+   If the buttons do not show, tell them: open Customize → Connectors (claude.ai/customize/connectors), then connect each of the four (path from the Claude help center, read 2026-12-08).
 3. When they say done, check again. A connector enabled but off for this session can be turned on with `mcp__ccd_connectors__set_session_connector_enabled`, and a failed one retried with `mcp__ccd_connectors__reconnect_session_connector`.
 4. Prove each one with a tiny read:
    - Gmail: `list_labels`
@@ -76,12 +76,12 @@ Do this yourself with PowerShell. Each install can show a Windows "allow changes
 4. Profiles folder `profiles_dir` = `$env:USERPROFILE\.agent-browser`. Create it. Copy `templates/open-login.ps1` into it. Copy `templates/agent-browser-config.json` as `config.json` with `<chrome_path>` replaced by the real path (JSON-escaped backslashes). If either file already exists there and differs, do not overwrite: keep both by saving yours as `*.job-search` and tell the user.
 5. Smoke test, with the sandbox disabled and the two env vars from `reference/browser-and-logins.md`: `agent-browser --session setup-test open https://example.com` (hidden, the default), read the title, then `agent-browser --session setup-test close`. Repeat once with `--headed` to check that a window opens when needed. Check that:
    - the page text comes back between `AGENT_BROWSER_PAGE_CONTENT` markers
-   - there is no "Chrome … is behind the current stable release" warning. If there is, 🚨 ask the user to open Chrome → Help → About Google Chrome, let it update, click Relaunch, and then test again.
+   - there is no "Chrome … is behind the current stable release" warning. If there is, 🚨 ask the user to click More (⋮, top right) → Help → About Google Chrome, let it update, click Relaunch, and then test again.
    If the test fails, read `agent-browser --help` and fix it. Retry with the profile flags removed to narrow the problem down.
 6. Claude in Chrome (the user taps human checks there; also the fallback when a connector is down):
    - Load `mcp__claude-in-chrome__list_connected_browsers` with ToolSearch and call it. If a browser is connected, it is done.
    - Otherwise open the extension page in the user's Chrome: `Start-Process "<chrome_path>" "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn"`. Say: "🚨 In the Chrome window that opened: click Add to Chrome, then Add extension. Click the puzzle icon at the top right and pin Claude. Click the Claude icon and sign in with the same Claude account as this app. Tell me done."
-   - Check again. If it is still not connected, tell the user: "In this app open Settings → Connectors (or Customize → Connectors), find Claude in Chrome and turn it on." It is optional: if the user skips it, human checks are tapped in the agent-browser window instead.
+   - Check again. If it is still not connected, tell the user: "In this app click your initials at the lower left, choose Settings, then Customize → Connectors. Find Claude in Chrome, click Configure and turn it on. Then turn it on in each chat from the + button → Connectors." (path from the Claude help center, read 2026-12-08) It is optional: if the user skips it, human checks are tapped in the agent-browser window instead.
 
 ## Step 5. Create the tracker sheet
 Follow "Creating the sheet" in `reference/tracker.md`, with one queue tab per chosen site. Save `sheet_id` and `sheet_url` (`https://docs.google.com/spreadsheets/d/<id>`). Tell the user: "Your tracker is ready: <link>. Open it in the Google Sheets app on your phone; the Dashboard tab updates by itself."

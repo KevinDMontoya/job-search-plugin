@@ -79,7 +79,7 @@ Every queued ad gets a Fit score from 1 to 10, worked out the same way every tim
 1. Start at 4.
 2. Add or subtract the points for each factor in "Fit scoring" in PROFILE.md. Those factors and weights are the user's own, never yours or another user's. Typical factors: the ad's language fits the user, commute (short +, long -), work type the user likes (+) or dislikes (-), permanent full time, a large and stable employer (+) or a tiny or unverifiable one (-), pay compared with the official agreement floor (hourly turned into monthly; counts at half weight), temporary or very short contract (-), start more than 6 weeks away (-), very early or night shifts (-).
 3. Keep the result between 1 and 10. If the pay is unknown, the score can be at most 8.5: 9 and 10 need a known pay.
-4. Write the score as a NUMBER in the sheet (a JSON number such as 6.5, never the text "6,5"): some sheet locales turn text like that into a date.
+4. Write the score as a NUMBER in the sheet (a JSON number such as 6.5, never the text "6,5"): in comma-decimal sheet locales text like "6.5" turns into a date, and in an en_GB sheet "6,5" stays text the Dashboard cannot count (both tested 2026-12-08).
 
 **Hard stops** are facts, not points: the ad is set to `⛔ Screened out` with the reason, never deleted, and the user can overrule it. The user's own hard stops are in PROFILE.md; the usual ones are a required licence or certificate the user lacks, an own car required, a required language the user lacks, degree or specialist roles, fewer hours than the user's minimum, a commute over the user's limit, and a possible scam.
 
@@ -103,7 +103,7 @@ Only PROFILE.md decides this: the wanted jobs, the screen-outs, minimum hours, m
   - Look at every attachment in the apply dialog before submitting. Portals may attach stored documents automatically (an old test report, an old CV): remove anything the user did not approve, and check the portal profile afterwards.
   - Before submitting, re-read every filled field on the page (fields have been swapped, and uploads silently dropped) and check the uploads list once more.
   - A browser restart changes tab ids and wipes unsent forms: list the tabs again before acting, and refill if needed.
-  - A send counts as done ONLY when the receipt page or the confirmation email shows it, never because the button was clicked (a send can look failed behind a confirm box, or look sent after a restart wiped the form). Check Gmail (Inbox for the confirmation, Sent for email applications) before logging it, and before ever sending again.
+  - A send counts as done ONLY when the receipt page, the confirmation email or the portal's own "applied" list shows it, never because the button was clicked (a send can look failed behind a confirm box, or look sent after a restart wiped the form). Check Gmail (Inbox for the confirmation, Sent for email applications) before logging it, and before ever sending again.
   - Write the ✅ row right after each confirmed send, never in a batch at the end.
 - Forms that want the cover letter as a file: write the letter as simple HTML in your scratchpad, open it with agent-browser and run `pdf <path>`. Read the PDF back to check it, then upload it.
 - A yes relayed by the control panel counts when it quotes words the user typed in the control panel's own chat and covers exactly that action.
